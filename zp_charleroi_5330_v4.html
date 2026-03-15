@@ -1,0 +1,628 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Rajdhani',sans-serif;background:#06090f;color:#c9d1e0;min-height:100vh;}
+.app{max-width:520px;margin:0 auto;padding:1.5rem 1rem 3rem;}
+
+.header{text-align:center;margin-bottom:1.5rem;padding-bottom:1.2rem;border-bottom:1px solid #1a2540;}
+.logo-row{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:10px;}
+.logo-zp{width:70px;height:84px;flex-shrink:0;}
+.dept-main{font-size:20px;font-weight:700;letter-spacing:2px;color:#dde8fa;text-transform:uppercase;}
+.dept-zone{font-family:'Share Tech Mono',monospace;font-size:11px;color:#4a7ab5;letter-spacing:2px;margin-top:2px;}
+.dept-num{font-family:'Share Tech Mono',monospace;font-size:10px;color:#c8a030;letter-spacing:2px;margin-top:2px;}
+.bru-banner{background:#07080e;border:1px solid #1a2540;border-radius:2px;padding:7px 12px;display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
+.bru-tag{font-family:'Share Tech Mono',monospace;font-size:11px;color:#e05555;letter-spacing:2px;}
+.bru-clock{font-family:'Share Tech Mono',monospace;font-size:11px;color:#4a7ab5;}
+
+.sbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;padding:6px 12px;background:#040608;border:1px solid #1a2540;border-radius:2px;}
+.sdot{width:6px;height:6px;border-radius:50%;background:#1a5a2e;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.stxt{font-family:'Share Tech Mono',monospace;font-size:10px;color:#4a7ab5;letter-spacing:1px;}
+
+.card{background:#0b111e;border:1px solid #1a2540;border-radius:3px;padding:1.4rem;position:relative;overflow:hidden;margin-bottom:1rem;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#c8203a,transparent);}
+.card-admin::before{background:linear-gradient(90deg,transparent,#c8a030,transparent);}
+.ctitle{font-size:11px;font-weight:700;letter-spacing:2px;color:#8a3a4a;text-transform:uppercase;margin-bottom:1.1rem;display:flex;align-items:center;gap:7px;}
+.ctitle::before{content:'';width:5px;height:5px;border-radius:50%;background:#c8203a;animation:blink 2s infinite;flex-shrink:0;}
+.ctitle-gold{color:#c8a030;}.ctitle-gold::before{background:#c8a030;}
+
+.field{margin-bottom:.9rem;}
+.field label{display:block;font-size:10px;font-weight:700;letter-spacing:2px;color:#8a3a4a;text-transform:uppercase;margin-bottom:4px;}
+.field input,.field select{width:100%;background:#040608;border:1px solid #1a2540;border-radius:2px;padding:8px 11px;color:#c9d1e0;font-family:'Share Tech Mono',monospace;font-size:12px;outline:none;transition:border-color 0.2s;letter-spacing:1px;}
+.field input:focus,.field select:focus{border-color:#c8203a;background:#07080e;}
+.field input::placeholder{color:#1a2035;}
+.field select option{background:#0b111e;}
+
+.btn{width:100%;background:#1a0810;border:1px solid #c8203a;border-radius:2px;color:#e05070;font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:10px;cursor:pointer;transition:all 0.2s;margin-top:3px;}
+.btn:hover{background:#280c18;color:#f08090;}
+.btn:active{transform:scale(0.99);}
+.btn-ghost{background:transparent;border-color:#1a2540;color:#4a7ab5;margin-top:5px;}
+.btn-ghost:hover{background:#0a0e1a;color:#7ab8f5;}
+.btn-green{background:#081a10;border-color:#1a5a2e;color:#4caf7a;}
+.btn-green:hover{background:#0d2a18;}
+.btn-end{background:#1a0808;border-color:#5a1a1a;color:#e05555;}
+.btn-end:hover{background:#260f0f;}
+.btn-gold{background:#1a1000;border-color:#c8a030;color:#e0c030;margin-top:3px;}
+.btn-gold:hover{background:#2a1a00;}
+.btn-sm{width:auto;padding:4px 10px;font-size:10px;letter-spacing:2px;margin:0;border-radius:2px;font-family:'Rajdhani',sans-serif;font-weight:700;cursor:pointer;transition:all 0.2s;}
+
+.alert{padding:7px 11px;border-radius:2px;margin-bottom:.9rem;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:1px;}
+.ae{background:#1a0808;border:1px solid #5a1a1a;color:#e05555;}
+.as{background:#081a10;border:1px solid #1a5a2e;color:#4caf7a;}
+.ai{background:#08101a;border:1px solid #1a3a5a;color:#5a9ad4;}
+.ag{background:#1a1000;border:1px solid #5a4010;color:#c8a030;}
+
+.divider{display:flex;align-items:center;gap:10px;margin:.9rem 0;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:#1a2540;}
+.divider span{font-size:9px;letter-spacing:2px;color:#1e2540;text-transform:uppercase;font-family:'Share Tech Mono',monospace;}
+
+.view{display:none;}.view.active{display:block;}
+
+.officer-header{background:#07080e;border:1px solid #c8203a;border-radius:3px;padding:1.1rem;margin-bottom:1.1rem;display:flex;gap:12px;align-items:center;position:relative;overflow:hidden;}
+.officer-header::after{content:'ZP 5330';position:absolute;right:-10px;top:50%;transform:translateY(-50%) rotate(90deg);font-size:8px;letter-spacing:4px;color:rgba(200,32,58,0.12);font-weight:700;font-family:'Share Tech Mono',monospace;white-space:nowrap;}
+.id-card{width:58px;height:72px;background:#040608;border:1px solid #c8203a;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;padding:4px;}
+.id-num{font-family:'Share Tech Mono',monospace;font-size:12px;font-weight:700;color:#e05070;letter-spacing:1px;}
+.id-lbl{font-size:7px;letter-spacing:2px;color:#8a3a4a;text-transform:uppercase;margin-top:2px;}
+.id-stripe{width:100%;height:3px;background:#c8203a;border-radius:1px;margin-top:4px;}
+.od h3{font-size:16px;font-weight:700;color:#dde8fa;}
+.od .grade-txt{font-size:10px;color:#8a3a4a;font-family:'Share Tech Mono',monospace;letter-spacing:1px;margin-top:2px;}
+.sbadge{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:3px 9px;border-radius:2px;font-size:9px;font-family:'Share Tech Mono',monospace;letter-spacing:1px;border:1px solid;}
+.bon{background:#081a10;border-color:#1a5a2e;color:#4caf7a;}
+.boff{background:#1a0a08;border-color:#5a2a1a;color:#e08055;}
+.admin-badge{background:#1a1000;border:1px solid #8a7020;color:#c8a030;font-size:8px;font-family:'Share Tech Mono',monospace;letter-spacing:2px;padding:2px 7px;border-radius:2px;}
+
+.tabs{display:flex;gap:2px;margin-bottom:1.1rem;flex-wrap:wrap;}
+.tab{flex:1;min-width:55px;padding:6px 3px;text-align:center;font-size:9px;letter-spacing:1px;font-weight:700;text-transform:uppercase;cursor:pointer;border:1px solid #1a2540;border-radius:2px;color:#4a7ab5;background:transparent;transition:all 0.2s;}
+.tab.active{background:#1a0810;border-color:#c8203a;color:#e05070;}
+.tab.tab-admin.active{background:#1a1000;border-color:#c8a030;color:#c8a030;}
+
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:.9rem;}
+.sitem{background:#040608;border:1px solid #1a2540;border-radius:2px;padding:9px;text-align:center;}
+.sitem .v{font-family:'Share Tech Mono',monospace;font-size:13px;color:#e05070;font-weight:700;}
+.sitem .l{font-size:8px;letter-spacing:2px;color:#8a3a4a;text-transform:uppercase;margin-top:3px;}
+
+.log-entry{padding:4px 0;border-bottom:1px solid #0a0e18;font-family:'Share Tech Mono',monospace;font-size:10px;}
+.lt{color:#8a3a4a;}.le{color:#e05070;}.lm{color:#4caf7a;}.ld{color:#2a4a7a;font-size:9px;}
+
+.sbar2{height:3px;background:#1a2540;border-radius:2px;margin-top:5px;}
+.sfill{height:100%;border-radius:2px;transition:width 0.3s,background 0.3s;}
+.slbl{font-size:9px;color:#4a7ab5;font-family:'Share Tech Mono',monospace;letter-spacing:1px;margin-top:3px;}
+
+.rbox{background:#040608;border:1px solid #1a2540;border-radius:2px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem;}
+.rfreq{font-family:'Share Tech Mono',monospace;font-size:13px;color:#e05070;letter-spacing:2px;font-weight:700;}
+.rwaves{display:flex;gap:3px;align-items:flex-end;height:14px;}
+.rwaves span{width:3px;background:#c8203a;border-radius:1px;animation:wave 1s ease-in-out infinite;}
+.rwaves span:nth-child(1){height:4px;animation-delay:0s}.rwaves span:nth-child(2){height:9px;animation-delay:0.1s}.rwaves span:nth-child(3){height:14px;animation-delay:0.2s}.rwaves span:nth-child(4){height:9px;animation-delay:0.3s}.rwaves span:nth-child(5){height:4px;animation-delay:0.4s}
+@keyframes wave{0%,100%{opacity:1}50%{opacity:0.2}}
+
+/* PATROUILLES */
+.patrol-card{background:#07080e;border:1px solid #1a2540;border-radius:3px;padding:11px 12px;margin-bottom:8px;transition:border-color 0.2s;}
+.patrol-card-mine{border-color:#c8a030;background:#0d0c04;}
+.patrol-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.patrol-num{font-family:'Share Tech Mono',monospace;font-size:12px;color:#c8a030;font-weight:700;letter-spacing:2px;}
+.patrol-count{font-size:9px;color:#4a7ab5;font-family:'Share Tech Mono',monospace;}
+.patrol-members-list{font-family:'Share Tech Mono',monospace;font-size:10px;line-height:1.7;margin-bottom:8px;min-height:16px;}
+.patrol-join{background:#081a10;border:1px solid #1a5a2e;color:#4caf7a;border-radius:2px;padding:5px 14px;font-size:10px;font-weight:700;letter-spacing:2px;cursor:pointer;font-family:'Rajdhani',sans-serif;transition:all 0.2s;width:100%;}
+.patrol-join:hover{background:#0d2a18;}
+.patrol-leave{background:#1a0808;border:1px solid #5a1a1a;color:#e05555;border-radius:2px;padding:5px 14px;font-size:10px;font-weight:700;letter-spacing:2px;cursor:pointer;font-family:'Rajdhani',sans-serif;transition:all 0.2s;width:100%;}
+.patrol-leave:hover{background:#260f0f;}
+.patrol-mine-label{font-size:9px;color:#c8a030;font-family:'Share Tech Mono',monospace;letter-spacing:2px;text-align:center;padding:4px;background:#1a1000;border-radius:2px;}
+
+/* ADMIN */
+.pending-card{background:#07080e;border:1px solid #3a2a10;border-radius:3px;padding:11px 13px;margin-bottom:8px;}
+.pending-mat{font-family:'Share Tech Mono',monospace;font-size:13px;color:#c8a030;font-weight:700;}
+.pending-name{font-size:14px;font-weight:700;color:#dde8fa;margin-top:1px;}
+.pending-grade{font-size:10px;color:#8a7040;font-family:'Share Tech Mono',monospace;letter-spacing:1px;}
+.pending-actions{display:flex;gap:6px;margin-top:8px;}
+.btn-accept{background:#081a10;border:1px solid #1a5a2e;color:#4caf7a;border-radius:2px;padding:5px 14px;font-size:10px;font-weight:700;letter-spacing:2px;cursor:pointer;font-family:'Rajdhani',sans-serif;transition:all 0.2s;flex:1;}
+.btn-accept:hover{background:#0d2a18;}
+.btn-reject{background:#1a0808;border:1px solid #5a1a1a;color:#e05555;border-radius:2px;padding:5px 14px;font-size:10px;font-weight:700;letter-spacing:2px;cursor:pointer;font-family:'Rajdhani',sans-serif;transition:all 0.2s;flex:1;}
+.btn-reject:hover{background:#260f0f;}
+.officer-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #0a0e18;font-family:'Share Tech Mono',monospace;font-size:11px;gap:6px;flex-wrap:wrap;}
+.or-mat{color:#8a3a4a;min-width:70px;font-size:10px;}
+.or-name{color:#c9d1e0;flex:1;min-width:80px;}
+.or-grade{color:#c8a030;font-size:9px;}
+</style>
+
+<div class="app">
+  <div class="header">
+    <div class="logo-row">
+      <svg class="logo-zp" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50,2 L96,2 L96,80 Q96,115 50,118 Q4,115 4,80 L4,2 Z" fill="#0d0d14" stroke="#c8203a" stroke-width="2.5"/>
+        <path d="M50,7 L91,7 L91,79 Q91,110 50,113 Q9,110 9,79 L9,7 Z" fill="none" stroke="#c8a030" stroke-width="1"/>
+        <rect x="4" y="44" width="92" height="24" fill="#c8203a"/>
+        <path d="M9,7 L91,7 L91,44 L9,44 Z" fill="#08080f"/>
+        <path d="M9,68 L91,68 L91,79 Q91,110 50,113 Q9,110 9,79 Z" fill="#08080f"/>
+        <rect x="46" y="44" width="8" height="24" fill="white" opacity="0.9"/>
+        <rect x="4" y="52" width="92" height="8" fill="white" opacity="0.9"/>
+        <text x="50" y="28" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="11" fill="#c8a030" letter-spacing="4" font-weight="700">POLICE</text>
+        <text x="50" y="41" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="8" fill="#888" letter-spacing="3">LOCALE</text>
+        <polygon points="50,9 52,14 57,14 53,17 55,22 50,19 45,22 47,17 43,14 48,14" fill="#c8a030" opacity="0.9"/>
+        <text x="50" y="86" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="9" fill="#c8a030" letter-spacing="3" font-weight="700">CHARLEROI</text>
+        <text x="50" y="107" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#c8203a" letter-spacing="2">ZP 5330</text>
+      </svg>
+      <div>
+        <div class="dept-main">Police Locale</div>
+        <div class="dept-zone">Charleroi — Province de Hainaut</div>
+        <div class="dept-num">ZP 5330 · HAINAUT</div>
+      </div>
+    </div>
+    <div class="bru-banner">
+      <span class="bru-tag">◈ DISPATCH · 101 · CHARLEROI</span>
+      <span class="bru-clock" id="clk-main">--:--:--</span>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="view active" id="v-login">
+    <div class="sbar">
+      <div style="display:flex;align-items:center;gap:6px"><div class="sdot"></div><span class="stxt">SYSTÈME EN LIGNE — ZP 5330</span></div>
+      <span class="stxt" id="clk">--:--:--</span>
+    </div>
+    <div class="card">
+      <div class="ctitle">Identification Officier</div>
+      <div id="la"></div>
+      <div class="field"><label>Matricule</label><input id="lm" placeholder="EX : CRL-042" maxlength="12" oninput="this.value=this.value.toUpperCase()"/></div>
+      <div class="field"><label>Mot de passe</label><input id="lp" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+      <button class="btn" onclick="doLogin()">Connexion au système</button>
+      <div class="divider"><span>nouveau officier</span></div>
+      <button class="btn btn-ghost" onclick="showV('v-register')">Créer un compte officier</button>
+    </div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#1e2540;text-align:center;margin-top:8px">ADMIN PAR DÉFAUT : ADMIN / admin123</div>
+  </div>
+
+  <!-- REGISTER -->
+  <div class="view" id="v-register">
+    <div class="card">
+      <div class="ctitle">Enregistrement Officier ZP 5330</div>
+      <div id="ra"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="field"><label>Matricule</label><input id="rm" placeholder="CRL-042" maxlength="12" oninput="this.value=this.value.toUpperCase()"/></div>
+        <div class="field"><label>Grade</label>
+          <select id="rg">
+            <option value="">— Sélectionner —</option>
+            <optgroup label="Cadre des Agents">
+              <option>Aspirant Agent de Police</option>
+              <option>Agent de Police</option>
+              <option>Premier Agent de Police</option>
+            </optgroup>
+            <optgroup label="Cadre de Base">
+              <option>Aspirant Inspecteur</option>
+              <option>Inspecteur de Police</option>
+              <option>Premier Inspecteur de Police</option>
+            </optgroup>
+            <optgroup label="Cadre Moyen">
+              <option>Aspirant Inspecteur Principal</option>
+              <option>Inspecteur Principal de Police</option>
+              <option>Premier Inspecteur Principal</option>
+            </optgroup>
+            <optgroup label="Cadre Officier">
+              <option>Aspirant Commissaire</option>
+              <option>Commissaire de Police</option>
+              <option>Premier Commissaire de Police</option>
+              <option>Commissaire Divisionnaire</option>
+              <option>Premier Commissaire Divisionnaire</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="field"><label>Prénom</label><input id="rpre" placeholder="Jean"/></div>
+        <div class="field"><label>Nom</label><input id="rno" placeholder="Dupont"/></div>
+      </div>
+      <div class="field"><label>Mot de passe</label><input id="rp" type="password" placeholder="Min. 6 caractères" oninput="chkStr(this.value,'sf','sl')"/>
+        <div class="sbar2"><div class="sfill" id="sf"></div></div>
+        <div class="slbl" id="sl">Sécurité du mot de passe</div>
+      </div>
+      <div class="field"><label>Confirmer</label><input id="rp2" type="password" placeholder="••••••••"/></div>
+      <p style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#5a7040;margin-bottom:10px;line-height:1.5">⚠ Compte en attente de validation admin.</p>
+      <button class="btn" onclick="doRegister()">Soumettre le dossier</button>
+      <button class="btn btn-ghost" onclick="showV('v-login')">Retour à la connexion</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="view" id="v-dash">
+    <div class="officer-header">
+      <div class="id-card">
+        <div class="id-num" id="d-mat-num">--</div>
+        <div class="id-lbl">Matr.</div>
+        <div class="id-stripe"></div>
+      </div>
+      <div class="od">
+        <h3 id="d-name">Officier</h3>
+        <div class="grade-txt" id="d-grade-txt">Grade</div>
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:4px">
+          <div class="sbadge boff" id="d-sbadge">● HORS SERVICE</div>
+          <div class="admin-badge" id="d-admin-badge" style="display:none">★ ADMIN</div>
+        </div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#c8a030;margin-top:3px" id="d-patrol-txt"></div>
+      </div>
+    </div>
+
+    <div class="rbox">
+      <div><div style="font-size:8px;letter-spacing:2px;color:#8a3a4a;margin-bottom:2px">CANAL</div><div class="rfreq">101 · CRL</div></div>
+      <div style="text-align:center"><div style="font-size:8px;letter-spacing:2px;color:#8a3a4a;margin-bottom:3px">SIGNAL</div><div class="rwaves"><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div style="text-align:right"><div style="font-size:8px;letter-spacing:2px;color:#8a3a4a;margin-bottom:2px">HEURE</div><div style="font-family:'Share Tech Mono',monospace;font-size:13px;color:#e05070" id="d-clk">--:--:--</div></div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="sw('t-serv',this)">Service</div>
+      <div class="tab" onclick="sw('t-profil',this)">Profil</div>
+      <div class="tab" onclick="sw('t-eff',this)">Effectifs</div>
+      <div class="tab" onclick="sw('t-patrouilles',this)">Patrouilles</div>
+      <div class="tab tab-admin" id="tab-admin" onclick="sw('t-admin',this)" style="display:none">★ Admin</div>
+      <div class="tab" onclick="sw('t-compte',this)">Compte</div>
+    </div>
+
+    <!-- TAB SERVICE -->
+    <div id="t-serv">
+      <div class="sgrid">
+        <div class="sitem"><div class="v" id="d-unit-s" style="font-size:11px">—</div><div class="l">Patrouille</div></div>
+        <div class="sitem"><div class="v" id="d-hserv">—</div><div class="l">Prise de service</div></div>
+      </div>
+      <div class="card">
+        <div class="ctitle">Prise / Fin de service — 101</div>
+        <div id="sa"></div>
+        <p style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#4a7ab5;margin-bottom:12px;line-height:1.7" id="serv-msg">Statut : <strong style="color:#e08055">HORS SERVICE</strong></p>
+        <button class="btn btn-green" id="btn-prend" onclick="priseService()">▶ Prendre le service — 101</button>
+        <button class="btn btn-end" id="btn-fin" onclick="finService()" style="display:none">■ Terminer le service</button>
+      </div>
+      <div class="card">
+        <div class="ctitle">Journal radio — 101 Charleroi</div>
+        <div id="logbox"><div style="color:#1a2035;font-size:10px;font-family:'Share Tech Mono',monospace">Aucune activité.</div></div>
+      </div>
+    </div>
+
+    <!-- TAB PROFIL -->
+    <div id="t-profil" style="display:none">
+      <div class="card">
+        <div class="ctitle">Fiche officier ZP 5330</div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:11px;line-height:2.1;color:#7ab8f5">
+          <div><span style="color:#8a3a4a;display:inline-block;width:120px">MATRICULE :</span><span id="p-mat">—</span></div>
+          <div><span style="color:#8a3a4a;display:inline-block;width:120px">NOM :</span><span id="p-nom">—</span></div>
+          <div><span style="color:#8a3a4a;display:inline-block;width:120px">PRÉNOM :</span><span id="p-pre">—</span></div>
+          <div><span style="color:#8a3a4a;display:inline-block;width:120px">GRADE :</span><span id="p-grade" style="color:#c8a030">—</span></div>
+          <div><span style="color:#8a3a4a;display:inline-block;width:120px">PATROUILLE :</span><span id="p-patrol">—</span></div>
+          <div><span style="color:#8a3a4a;display:inline-block;width:120px">ZONE :</span><span style="color:#c8203a">ZP 5330 — Charleroi</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB EFFECTIFS -->
+    <div id="t-eff" style="display:none">
+      <div class="card">
+        <div class="ctitle">Effectifs ZP 5330</div>
+        <div id="eff-list"></div>
+      </div>
+    </div>
+
+    <!-- TAB PATROUILLES -->
+    <div id="t-patrouilles" style="display:none">
+      <div class="card">
+        <div class="ctitle">Rejoindre une patrouille</div>
+        <p style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#4a7ab5;margin-bottom:14px;line-height:1.6">Cliquez sur <strong style="color:#4caf7a">Rejoindre</strong> pour intégrer une patrouille. Vous ne pouvez être que dans une seule patrouille à la fois.</p>
+        <div id="patrol-list-user"></div>
+      </div>
+    </div>
+
+    <!-- TAB ADMIN -->
+    <div id="t-admin" style="display:none">
+      <div class="card card-admin">
+        <div class="ctitle ctitle-gold">Dossiers en attente</div>
+        <div id="pending-list"><div style="color:#3a2a10;font-size:10px;font-family:'Share Tech Mono',monospace">Aucun dossier en attente.</div></div>
+      </div>
+      <div class="card card-admin">
+        <div class="ctitle ctitle-gold">Gestion des officiers</div>
+        <div id="manage-list"></div>
+      </div>
+      <div class="card card-admin">
+        <div class="ctitle ctitle-gold">Accès administrateur</div>
+        <div class="field"><label>Matricule — Promouvoir admin</label><input id="admin-mat-input" placeholder="CRL-042" oninput="this.value=this.value.toUpperCase()"/></div>
+        <button class="btn btn-gold" onclick="makeAdmin()">Accorder les droits admin</button>
+        <div id="admin-alert"></div>
+      </div>
+    </div>
+
+    <!-- TAB COMPTE -->
+    <div id="t-compte" style="display:none">
+      <div class="card">
+        <div class="ctitle">Modifier le mot de passe</div>
+        <div id="ca"></div>
+        <div class="field"><label>Ancien mot de passe</label><input id="cop" type="password" placeholder="••••••••"/></div>
+        <div class="field"><label>Nouveau mot de passe</label>
+          <input id="cnp" type="password" placeholder="Min. 6 caractères" oninput="chkStr(this.value,'csf','csl')"/>
+          <div class="sbar2"><div class="sfill" id="csf"></div></div>
+          <div class="slbl" id="csl">Sécurité</div>
+        </div>
+        <div class="field"><label>Confirmer</label><input id="cnp2" type="password" placeholder="••••••••"/></div>
+        <button class="btn" onclick="changePwd()">Mettre à jour</button>
+      </div>
+      <button class="btn btn-end" onclick="logout()" style="margin-top:8px">Déconnexion du système</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PATROUILLES = [
+  'Unité Patrouille 1','Unité Patrouille 2','Unité Patrouille 3','Unité Patrouille 4',
+  'Unité Patrouille 5','Unité Patrouille 6','Intervention 101','Judiciaire','GSA','Motorisée'
+];
+
+let DB      = JSON.parse(localStorage.getItem('zp5330v4_db')      || '{}');
+let PENDING = JSON.parse(localStorage.getItem('zp5330v4_pending') || '{}');
+let SERV    = JSON.parse(localStorage.getItem('zp5330v4_serv')    || '{}');
+let LOG     = JSON.parse(localStorage.getItem('zp5330v4_log')     || '[]');
+let me = null;
+
+if(!DB['ADMIN']){
+  DB['ADMIN']={grade:'Commissaire Divisionnaire',prenom:'Chef',nom:'CORPS',patrol:'',pwd:'admin123',isAdmin:true,approved:true};
+  saveAll();
+}
+
+function saveAll(){
+  localStorage.setItem('zp5330v4_db',      JSON.stringify(DB));
+  localStorage.setItem('zp5330v4_pending', JSON.stringify(PENDING));
+  localStorage.setItem('zp5330v4_serv',    JSON.stringify(SERV));
+  localStorage.setItem('zp5330v4_log',     JSON.stringify(LOG));
+}
+
+function now(){ return new Date().toLocaleTimeString('fr-FR'); }
+function showV(id){ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active')); document.getElementById(id).classList.add('active'); clearA(); }
+function clearA(){ ['la','ra','sa','ca','admin-alert'].forEach(id=>{ const e=document.getElementById(id); if(e) e.innerHTML=''; }); }
+function setA(id,msg,t){ const e=document.getElementById(id); if(e) e.innerHTML=`<div class="alert a${t}">${msg}</div>`; }
+
+function chkStr(p,fi,li){
+  let s=0; if(p.length>=6)s++; if(p.length>=10)s++; if(/[A-Z]/.test(p))s++; if(/[0-9]/.test(p))s++; if(/[^A-Za-z0-9]/.test(p))s++;
+  const lv=[{w:'0%',b:'#1a2540',t:'Trop court'},{w:'25%',b:'#e05555',t:'Faible'},{w:'50%',b:'#e08c30',t:'Moyen'},{w:'75%',b:'#e0c830',t:'Bon'},{w:'100%',b:'#4caf7a',t:'Excellent'}][Math.min(s,4)];
+  const f=document.getElementById(fi),l=document.getElementById(li);
+  if(f){f.style.width=lv.w;f.style.background=lv.b;} if(l){l.textContent=lv.t;l.style.color=lv.b;}
+}
+
+function doLogin(){
+  const m=document.getElementById('lm').value.trim().toUpperCase();
+  const p=document.getElementById('lp').value;
+  if(!m||!p){ setA('la','CHAMPS MANQUANTS','e'); return; }
+  const u=DB[m];
+  if(!u||u.pwd!==p){ setA('la','MATRICULE OU MOT DE PASSE INVALIDE','e'); return; }
+  if(!u.approved){ setA('la','COMPTE EN ATTENTE DE VALIDATION ADMIN','g'); return; }
+  me=m; loadDash(u); showV('v-dash');
+}
+
+function doRegister(){
+  const m=document.getElementById('rm').value.trim().toUpperCase();
+  const g=document.getElementById('rg').value;
+  const pre=document.getElementById('rpre').value.trim();
+  const no=document.getElementById('rno').value.trim();
+  const p=document.getElementById('rp').value;
+  const p2=document.getElementById('rp2').value;
+  if(!m||!g||!pre||!no||!p){ setA('ra','TOUS LES CHAMPS SONT OBLIGATOIRES','e'); return; }
+  if(p.length<6){ setA('ra','MOT DE PASSE TROP COURT (MIN. 6)','e'); return; }
+  if(p!==p2){ setA('ra','MOTS DE PASSE DIFFÉRENTS','e'); return; }
+  if(DB[m]||PENDING[m]){ setA('ra','MATRICULE DÉJÀ ENREGISTRÉ','e'); return; }
+  PENDING[m]={grade:g,prenom:pre,nom:no,patrol:'',pwd:p,isAdmin:false,approved:false};
+  saveAll();
+  setA('ra',`DOSSIER ${m} SOUMIS — EN ATTENTE DE VALIDATION`,'g');
+}
+
+function loadDash(u){
+  const short=me.replace(/[^0-9]/g,'').slice(0,4)||me.slice(-4);
+  document.getElementById('d-mat-num').textContent=short;
+  document.getElementById('d-name').textContent=u.prenom+' '+u.nom.toUpperCase();
+  document.getElementById('d-grade-txt').textContent=u.grade;
+  refreshPatrolDisplay();
+  document.getElementById('p-mat').textContent=me;
+  document.getElementById('p-nom').textContent=u.nom.toUpperCase();
+  document.getElementById('p-pre').textContent=u.prenom;
+  document.getElementById('p-grade').textContent=u.grade;
+  const ab=document.getElementById('d-admin-badge');
+  const tabA=document.getElementById('tab-admin');
+  if(u.isAdmin){ ab.style.display='inline-flex'; tabA.style.display='flex'; }
+  else{ ab.style.display='none'; tabA.style.display='none'; }
+  updateServUI(); renderLog();
+}
+
+function refreshPatrolDisplay(){
+  const u=DB[me];
+  const patrol=u.patrol||'';
+  document.getElementById('d-unit-s').textContent=patrol||'—';
+  document.getElementById('d-patrol-txt').textContent=patrol?`◈ ${patrol}`:'';
+  document.getElementById('p-patrol').textContent=patrol||'Non assigné';
+}
+
+function updateServUI(){
+  const en=SERV[me];
+  const b=document.getElementById('d-sbadge');
+  const msg=document.getElementById('serv-msg');
+  const bp=document.getElementById('btn-prend');
+  const bf=document.getElementById('btn-fin');
+  const hs=document.getElementById('d-hserv');
+  if(en){
+    b.className='sbadge bon'; b.textContent='● EN SERVICE';
+    msg.innerHTML=`Statut : <strong style="color:#4caf7a">EN SERVICE</strong> depuis <strong style="color:#e05070">${en}</strong><br>Canal : <strong style="color:#c8203a">101 · Charleroi</strong>`;
+    bp.style.display='none'; bf.style.display='block'; hs.textContent=en;
+  } else {
+    b.className='sbadge boff'; b.textContent='● HORS SERVICE';
+    msg.innerHTML=`Statut : <strong style="color:#e08055">HORS SERVICE</strong><br>Annoncez-vous sur le canal 101 Charleroi.`;
+    bp.style.display='block'; bf.style.display='none'; hs.textContent='—';
+  }
+}
+
+function priseService(){
+  const t=now(); SERV[me]=t;
+  const u=DB[me];
+  addLog(t,'PRISE DE SERVICE',me,`${u.grade} ${u.prenom} ${u.nom.toUpperCase()} — ${u.patrol||'Non assigné'}`);
+  saveAll(); updateServUI(); renderLog();
+  setA('sa',`101 — ${me} EN SERVICE À ${t}`,'s');
+}
+function finService(){
+  const t=now(); const u=DB[me];
+  addLog(t,'FIN DE SERVICE',me,`${u.grade} ${u.prenom} ${u.nom.toUpperCase()} — ${u.patrol||'Non assigné'}`);
+  delete SERV[me]; saveAll(); updateServUI(); renderLog();
+  setA('sa',`101 — ${me} FIN DE SERVICE À ${t}`,'i');
+}
+function addLog(time,event,mat,detail){ LOG.unshift({time,event,mat,detail}); if(LOG.length>60) LOG=LOG.slice(0,60); }
+function renderLog(){
+  const c=document.getElementById('logbox');
+  if(!LOG.length){ c.innerHTML='<div style="color:#1a2035;font-size:10px;font-family:Share Tech Mono,monospace">Aucune activité.</div>'; return; }
+  c.innerHTML=LOG.slice(0,20).map(l=>`<div class="log-entry"><span class="lt">[${l.time}]</span> <span class="le">${l.event}</span> — <span class="lm">${l.mat}</span><br><span class="ld">${l.detail}</span></div>`).join('');
+}
+
+// ─── PATROUILLES : rejoindre/quitter ───────────────────────────────────────
+function renderPatrouilles(){
+  const container=document.getElementById('patrol-list-user');
+  const myPatrol=DB[me]?DB[me].patrol:'';
+
+  container.innerHTML=PATROUILLES.map(p=>{
+    const members=Object.keys(DB).filter(k=>DB[k].patrol===p);
+    const isMine=p===myPatrol;
+    const activeCount=members.filter(k=>SERV[k]).length;
+
+    const memberHtml=members.length
+      ? members.map(k=>{
+          const u=DB[k];
+          const online=!!SERV[k];
+          return `<div style="color:${online?'#4caf7a':'#3a4a5a'};font-size:10px">● ${u.prenom} ${u.nom.toUpperCase()} <span style="color:${online?'#1a5a2e':'#1a2035'}">(${online?'en service':'hors service'})</span></div>`;
+        }).join('')
+      : '<div style="color:#1a2540;font-size:10px;font-family:Share Tech Mono,monospace">Aucun membre</div>';
+
+    const btnHtml=isMine
+      ? `<div class="patrol-mine-label">◈ VOTRE PATROUILLE ACTUELLE</div>
+         <button class="patrol-leave" onclick="leavePatrol()">✘ Quitter cette patrouille</button>`
+      : `<button class="patrol-join" onclick="joinPatrol('${p}')">+ Rejoindre cette patrouille</button>`;
+
+    return `<div class="patrol-card ${isMine?'patrol-card-mine':''}">
+      <div class="patrol-header">
+        <div class="patrol-num">${p}</div>
+        <div class="patrol-count">${members.length} membre${members.length!==1?'s':''} ${activeCount?`· <span style="color:#4caf7a">${activeCount} actif${activeCount!==1?'s':''}</span>`:''}
+        </div>
+      </div>
+      <div class="patrol-members-list">${memberHtml}</div>
+      ${btnHtml}
+    </div>`;
+  }).join('');
+}
+
+function joinPatrol(patrol){
+  if(!DB[me]) return;
+  DB[me].patrol=patrol;
+  saveAll();
+  refreshPatrolDisplay();
+  renderPatrouilles();
+  addLog(now(),'ASSIGNATION PATROUILLE',me,`${DB[me].prenom} ${DB[me].nom.toUpperCase()} → ${patrol}`);
+  renderLog();
+}
+
+function leavePatrol(){
+  if(!DB[me]) return;
+  const old=DB[me].patrol;
+  DB[me].patrol='';
+  saveAll();
+  refreshPatrolDisplay();
+  renderPatrouilles();
+  addLog(now(),'QUITTE PATROUILLE',me,`${DB[me].prenom} ${DB[me].nom.toUpperCase()} quitte ${old}`);
+  renderLog();
+}
+
+// ─── EFFECTIFS ─────────────────────────────────────────────────────────────
+function renderEff(){
+  const c=document.getElementById('eff-list');
+  const keys=Object.keys(DB);
+  if(!keys.length){ c.innerHTML='<div style="color:#1a2035;font-size:10px;font-family:Share Tech Mono,monospace">Aucun officier.</div>'; return; }
+  c.innerHTML=keys.map(k=>{
+    const u=DB[k],en=!!SERV[k];
+    return `<div class="officer-row">
+      <span class="or-mat">${k}</span>
+      <span class="or-name">${u.prenom} ${u.nom.toUpperCase()}</span>
+      <span class="or-grade">${u.grade.split(' ').slice(-2).join(' ')}</span>
+      <span style="font-size:9px;font-family:'Share Tech Mono',monospace;color:${en?'#4caf7a':'#2a1a0a'}">${en?'● SERV':'○ OFF'}</span>
+    </div>`;
+  }).join('');
+}
+
+// ─── ADMIN ─────────────────────────────────────────────────────────────────
+function renderPending(){
+  const c=document.getElementById('pending-list');
+  const keys=Object.keys(PENDING);
+  if(!keys.length){ c.innerHTML='<div style="color:#3a2a10;font-size:10px;font-family:Share Tech Mono,monospace">Aucun dossier en attente.</div>'; return; }
+  c.innerHTML=keys.map(k=>{
+    const u=PENDING[k];
+    return `<div class="pending-card">
+      <div class="pending-mat">${k}</div>
+      <div class="pending-name">${u.prenom} ${u.nom.toUpperCase()}</div>
+      <div class="pending-grade">${u.grade}</div>
+      <div class="pending-actions">
+        <button class="btn-accept" onclick="acceptOfficier('${k}')">✔ Accepter</button>
+        <button class="btn-reject" onclick="rejectOfficier('${k}')">✘ Refuser</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function acceptOfficier(mat){
+  DB[mat]={...PENDING[mat],approved:true};
+  delete PENDING[mat]; saveAll();
+  renderPending(); renderManage();
+  addLog(now(),'COMPTE VALIDÉ',mat,`${DB[mat].grade} ${DB[mat].prenom} ${DB[mat].nom.toUpperCase()}`);
+  renderLog();
+}
+function rejectOfficier(mat){
+  delete PENDING[mat]; saveAll(); renderPending();
+}
+function renderManage(){
+  const c=document.getElementById('manage-list');
+  const keys=Object.keys(DB);
+  if(!keys.length){ c.innerHTML='<div style="color:#3a2a10;font-size:10px;font-family:Share Tech Mono,monospace">Aucun officier.</div>'; return; }
+  c.innerHTML=keys.map(k=>{
+    const u=DB[k];
+    return `<div class="officer-row">
+      <span class="or-mat">${k}</span>
+      <span class="or-name">${u.prenom} ${u.nom.toUpperCase()}</span>
+      <span class="or-grade">${u.grade.split(' ').slice(-2).join(' ')}</span>
+      ${k!==me
+        ? `<button class="btn-reject btn-sm" onclick="vireOfficier('${k}')">✘ Virer</button>`
+        : `<span style="font-size:9px;color:#4a7ab5;font-family:Share Tech Mono,monospace">VOUS</span>`}
+    </div>`;
+  }).join('');
+}
+function vireOfficier(mat){
+  if(mat===me) return;
+  const u=DB[mat];
+  delete DB[mat]; delete SERV[mat];
+  saveAll(); renderManage(); renderPending(); renderEff();
+  addLog(now(),'COMPTE SUPPRIMÉ',mat,`${u.grade} ${u.prenom} ${u.nom.toUpperCase()}`);
+  renderLog();
+}
+function makeAdmin(){
+  const mat=document.getElementById('admin-mat-input').value.trim().toUpperCase();
+  if(!mat){ setA('admin-alert','MATRICULE MANQUANT','e'); return; }
+  if(!DB[mat]){ setA('admin-alert','OFFICIER INTROUVABLE','e'); return; }
+  DB[mat].isAdmin=true; saveAll();
+  setA('admin-alert',`DROITS ADMIN ACCORDÉS À ${mat}`,'g');
+}
+
+function changePwd(){
+  const old=document.getElementById('cop').value;
+  const np=document.getElementById('cnp').value;
+  const np2=document.getElementById('cnp2').value;
+  const u=DB[me];
+  if(old!==u.pwd){ setA('ca','ANCIEN MOT DE PASSE INCORRECT','e'); return; }
+  if(np.length<6){ setA('ca','MOT DE PASSE TROP COURT','e'); return; }
+  if(np!==np2){ setA('ca','MOTS DE PASSE DIFFÉRENTS','e'); return; }
+  DB[me].pwd=np; saveAll(); setA('ca','MIS À JOUR AVEC SUCCÈS','s');
+  ['cop','cnp','cnp2'].forEach(id=>document.getElementById(id).value='');
+}
+function logout(){ me=null; showV('v-login'); ['lm','lp'].forEach(id=>document.getElementById(id).value=''); }
+
+function sw(id,el){
+  ['t-serv','t-profil','t-eff','t-patrouilles','t-admin','t-compte'].forEach(t=>document.getElementById(t).style.display='none');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).style.display='block'; el.classList.add('active');
+  if(id==='t-eff') renderEff();
+  if(id==='t-patrouilles') renderPatrouilles();
+  if(id==='t-admin'){ renderPending(); renderManage(); }
+}
+
+function tick(){ const t=new Date().toLocaleTimeString('fr-FR'); ['clk','d-clk','clk-main'].forEach(id=>{ const e=document.getElementById(id); if(e) e.textContent=t; }); }
+setInterval(tick,1000); tick();
+</script>
